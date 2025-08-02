@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #1E1E2D;
+  --color-secondary: #2D2D3A;
+  --color-accent: #F0B90B;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A0A0A0;
+  --color-bg-primary: #0F0F18;
+  --color-bg-secondary: #1A1A24;
+  --color-border: #2D2D3A;
+  --color-success: #02C076;
+  --color-error: #F6465D;
+}
+
+/* Base styles */
+body {
+  @apply bg-bg-primary text-text-primary font-sans antialiased;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-semibold leading-tight;
+}
+
+h1 {
+  @apply text-4xl;
+}
+
+h2 {
+  @apply text-3xl;
+}
+
+h3 {
+  @apply text-2xl;
+}
+
+h4 {
+  @apply text-xl;
+}
+
+p {
+  @apply text-base text-text-secondary leading-relaxed;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-primary {
+  @apply bg-accent text-primary hover:bg-accent/90 focus:ring-accent/50;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.btn-secondary {
+  @apply bg-secondary text-text-primary hover:bg-secondary/80 focus:ring-secondary/50;
+  background-color: var(--color-secondary);
+}
+
+.btn-outline {
+  @apply border border-border bg-transparent hover:bg-bg-secondary focus:ring-border/50;
+  border-color: var(--color-border);
+}
+
+/* Cards */
+.card {
+  @apply rounded-xl bg-bg-secondary border border-border p-4;
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border);
+}
+
+/* Forms */
+.input {
+  @apply w-full rounded-lg border border-border bg-bg-primary px-4 py-2 text-text-primary placeholder-text-tertiary focus:border-accent focus:ring-1 focus:ring-accent/50;
+  background-color: var(--color-bg-primary);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* Tabs */
+.tab {
+  @apply px-4 py-2 text-sm font-medium rounded-md transition-colors;
+}
+
+.tab-active {
+  @apply bg-bg-primary text-accent;
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
